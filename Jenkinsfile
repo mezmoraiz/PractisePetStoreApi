@@ -1,4 +1,4 @@
-
+// Verify automatic CI trigger using Poll SCM
 pipeline {
     agent any
 
