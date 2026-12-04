@@ -77,3 +77,4 @@ EOF
         }
     }
 }
+// CI verification after environment migration
