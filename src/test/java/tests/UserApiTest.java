@@ -13,8 +13,8 @@ import static org.hamcrest.Matchers.equalTo;
 @Listeners(AllureTestNg.class)
 public class UserApiTest  extends BaseTest {
 
-    @Test
-    public void createUserTest() {
+    @Test(groups = {"smoke", "regression"})
+        public void createUserTest() {
 
         User user = new User(
                 123456,
@@ -39,7 +39,7 @@ public class UserApiTest  extends BaseTest {
 
 
 
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void loginUserTest() {
 
         given()
@@ -53,7 +53,7 @@ public class UserApiTest  extends BaseTest {
                 .body("type", equalTo("unknown"))
                 .body("message", org.hamcrest.Matchers.containsString("logged in user session:"));
     }
-    @Test
+    @Test(groups = {"regression"})
     public void logoutUserTest() {
 
         given()
@@ -66,7 +66,8 @@ public class UserApiTest  extends BaseTest {
                 .body("message", equalTo("ok"));
     }
 
-    @Test(dependsOnMethods = "createUserTest")
+    @Test(groups = {"smoke", "regression"},
+            dependsOnMethods = "createUserTest")
     public void getUserTest() {
 
         given()
@@ -79,7 +80,8 @@ public class UserApiTest  extends BaseTest {
     }
 
 
-    @Test(dependsOnMethods = "getUserTest")
+    @Test(groups = {"regression"},
+            dependsOnMethods = "getUserTest")
     public void updateUserTest() {
 
         given()
@@ -101,7 +103,8 @@ public class UserApiTest  extends BaseTest {
                 .body("message", equalTo("123456"));
     }
 
-    @Test(dependsOnMethods = "updateUserTest")
+    @Test(groups = {"regression"},
+            dependsOnMethods = "updateUserTest")
     public void verifyUpdateUserTest() {
 
         given()
@@ -112,7 +115,8 @@ public class UserApiTest  extends BaseTest {
                 .body("firstName", equalTo("Alex"));
     }
 
-    @Test(dependsOnMethods = "verifyUpdateUserTest")
+    @Test(groups = {"regression"},
+            dependsOnMethods = "verifyUpdateUserTest")
     public void deleteUserTest() {
 
         given()
@@ -122,7 +126,8 @@ public class UserApiTest  extends BaseTest {
                 .statusCode(200);
     }
 
-    @Test(dependsOnMethods = "deleteUserTest")
+    @Test(groups = {"regression"},
+            dependsOnMethods = "deleteUserTest")
     public void getDeletedUserTest() {
 
         given()
