@@ -37,6 +37,8 @@ public class UserApiTest  extends BaseTest {
                 .body("message", equalTo("123456"));
     }
 
+
+
     @Test
     public void loginUserTest() {
 
