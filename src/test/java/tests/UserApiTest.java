@@ -78,6 +78,7 @@ public class UserApiTest  extends BaseTest {
                 .body("username", equalTo("test_user_01"));
     }
 
+
     @Test(dependsOnMethods = "getUserTest")
     public void updateUserTest() {
 
