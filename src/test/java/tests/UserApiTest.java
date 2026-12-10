@@ -38,6 +38,11 @@ public class UserApiTest  extends BaseTest {
     }
 
     @Test
+    public void intentionalFailureTest() {
+        org.testng.Assert.fail("Intentional failure to verify CI pipeline");
+    }
+
+    @Test
     public void loginUserTest() {
 
         given()
