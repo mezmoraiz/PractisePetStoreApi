@@ -1,6 +1,19 @@
 // Verify automatic CI trigger using Poll SCM
 pipeline {
     agent any
+    parameters {
+        choice(
+            name: 'TEST_SUITE',
+            choices: ['ALL', 'SMOKE', 'REGRESSION'],
+            description: 'Select test suite to run'
+        )
+
+        booleanParam(
+            name: 'GENERATE_ALLURE',
+            defaultValue: true,
+            description: 'Generate Allure Report'
+        )
+    }
 
     tools {
         jdk 'JDK21'
@@ -29,7 +42,13 @@ pipeline {
 
         stage('Run API Tests') {
             steps {
-                sh 'mvn -B test'
+                script {
+                    if (params.TEST_SUITE == 'ALL') {
+                        sh 'mvn -B test'
+                    } else {
+                        sh "mvn -B test -Dgroups=${params.TEST_SUITE.toLowerCase()}"
+                    }
+                }
             }
         }
     }
@@ -58,12 +77,16 @@ EOF
                 try {
                     junit testResults: 'target/surefire-reports/TEST-TestSuite.xml'
                 } finally {
-                    allure([
-                        commandline: 'Allure2',
-                        includeProperties: false,
-                        reportBuildPolicy: 'ALWAYS',
-                        results: [[path: 'target/allure-results']]
-                    ])
+                    if (params.GENERATE_ALLURE) {
+                        allure([
+                            commandline: 'Allure2',
+                            includeProperties: false,
+                            reportBuildPolicy: 'ALWAYS',
+                            results: [[path: 'target/allure-results']]
+                        ])
+                    } else {
+                        echo 'Allure Report generation skipped'
+                    }
                 }
             }
         }
