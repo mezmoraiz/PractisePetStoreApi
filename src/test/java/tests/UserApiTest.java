@@ -77,10 +77,7 @@ public class UserApiTest  extends BaseTest {
                 .body("firstName", equalTo("Eduard"))
                 .body("username", equalTo("test_user_01"));
     }
-    @Test
-    public void intentionalFailureTest() {
-        org.testng.Assert.fail("Verify Quality Gate");
-    }
+
 
     @Test(dependsOnMethods = "getUserTest")
     public void updateUserTest() {
